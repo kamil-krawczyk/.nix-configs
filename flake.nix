@@ -85,9 +85,6 @@
       kiri = configureDarwin "kiri";
     };
 
-    homeConfigurations = {
-      # Work PC, Ubuntu (standalone Home Manager)
-      "kamil@ame" = configureHome "kamil@ame" "x86_64-linux";
-    };
+    homeConfigurations = {};
   };
 }

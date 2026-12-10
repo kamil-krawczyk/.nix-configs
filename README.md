@@ -117,7 +117,7 @@ command:
 
 ## :penguin: Linux (standalone Home Manager)
 
-Linux machines (e.g. `ame`, a work PC running Ubuntu) are not managed by
+Linux machines (e.g. a PC running Ubuntu) are not managed by
 NixOS. Only the user environment is managed, by Home Manager running
 standalone. System packages and services stay with the distribution (`apt`).
 Nix itself is managed by Determinate (see "Installing Nix" above), so Home
@@ -130,14 +130,14 @@ existing dotfiles shipped by Ubuntu (e.g. `~/.bashrc`, `~/.profile`) to
 `*.bak` instead of failing on the conflict (on macOS the same is configured by
 `home-manager.backupFileExtension`):
 
-    nix run home-manager/master -- switch -b bak --flake .#kamil@ame
+    nix run home-manager/master -- switch -b bak --flake .#<user>@<hostname>
 
 Further activations can use the `home-manager` command installed by the
 configuration:
 
-    home-manager switch -b bak --flake .#kamil@ame
+    home-manager switch -b bak --flake .#<user>@<hostname>
 
-(replace `kamil@ame` with the `<user>@<hostname>` you're activating, see
+(replace `<user>@<hostname>` with the home configuration you're activating, see
 `configs/homes/`)
 
 After the first activation, log out and back in, so the login shell picks up
@@ -161,7 +161,6 @@ keeps the login working even if the Nix profile is broken:
         home/       # per-role home settings (identity, SSH key, feature toggles)
       hosts/        # nix-darwin machines (konoha: personal, kiri: work)
       homes/        # standalone Home Manager homes, one per <user>@<host>
-                    # (kamil@ame: work PC, Ubuntu)
 
 Base modules are always active. Optional features are switched on with
 `my.<feature>.enable`, usually from a home profile.
@@ -278,15 +277,14 @@ Register it in `flake.nix`:
 
 ```nix
 homeConfigurations = {
-  "kamil@ame" = configureHome "kamil@ame" "x86_64-linux";
-  "anna@ame" = configureHome "anna@ame" "x86_64-linux";
+  "anna@<hostname>" = configureHome "anna@<hostname>" "x86_64-linux";
 };
 ```
 
 Then activate it from the user's own account, as described in the Linux
 section above:
 
-    home-manager switch -b bak --flake .#anna@ame
+    home-manager switch -b bak --flake .#anna@<hostname>
 
 # :pray: Acknowledgements
 
