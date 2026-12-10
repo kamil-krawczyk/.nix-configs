@@ -4,7 +4,6 @@
     "claude-code"
     "microsoft-office"
     "microsoft-teams"
-    "tailscale-app"
     "xquartz"
   ];
 }
