@@ -88,8 +88,11 @@
         "zssh"
       ];
       casks = [
+        "antigravity-ide"
         "flutter"
         "font-jetbrains-mono-nerd-font"
+        "google-chrome"
+        "macfuse"
         "tunnelblick"
       ];
     };
