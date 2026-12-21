@@ -2,7 +2,5 @@
 {
   homebrew.casks = [
     "android-studio"
-    "logi-options+"
-    "wacom-tablet"
   ];
 }
